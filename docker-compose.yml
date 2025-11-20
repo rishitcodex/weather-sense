@@ -1,0 +1,128 @@
+services:
+  # 🧱 MongoDB
+  mongo:
+    image: mongo:6
+    container_name: weather_mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data/mongo:/data/db
+    networks:
+      - weather-net
+
+  # 🧱 Redis
+  redis:
+    image: redis:alpine
+    container_name: weather_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - weather-net
+
+  # 🧱 RabbitMQ
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: weather_rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - weather-net
+
+  # 🧱 Auth Service
+  auth-service:
+    build: ./server/auth-service
+    container_name: weather_auth_service
+    restart: always
+    env_file:
+      - ./server/auth-service/.env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      mongo:
+        condition: service_started
+    ports:
+      - "5001:5001"
+    networks:
+      - weather-net
+
+  # 🧱 Weather Service
+  weather-service:
+    build: ./server/weather-service
+    container_name: weather_weather_service
+    restart: always
+    env_file:
+      - ./server/weather-service/.env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      mongo:
+        condition: service_started
+    ports:
+      - "5002:5002"
+    networks:
+      - weather-net
+
+  # 🧱 Notifications Service
+  notifications-service:
+    build: ./server/notifications-service
+    container_name: weather_notifications_service
+    restart: always
+    env_file:
+      - ./server/notifications-service/.env
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "5003:5003"
+    networks:
+      - weather-net
+
+  # 🧱 API Gateway
+  api-gateway:
+    build: ./server/api-gateway
+    container_name: weather_api_gateway
+    restart: always
+    env_file:
+      - ./server/api-gateway/.env
+    depends_on:
+      - auth-service
+      - weather-service
+      - notifications-service
+    ports:
+      - "4000:4000"
+    networks:
+      - weather-net
+
+  # 🧱 Frontend
+  frontend:
+    build: ./client
+    container_name: weather_frontend
+    restart: always
+    depends_on:
+      - api-gateway
+    ports:
+      - "3000:80"
+    networks:
+      - weather-net
+
+# 🔗 Networks & Volumes
+networks:
+  weather-net:
+    driver: bridge
+
+volumes:
+  rabbitmq_data:

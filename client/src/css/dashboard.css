@@ -1,0 +1,268 @@
+/* client/src/css/dashboard.css */
+
+.dash-background {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+}
+
+.dash-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    border-radius: 2em;
+    height: 80vh;
+    width: 70vw;
+    background-color: rgb(1, 66, 106);
+}
+
+.dash-left-section {
+    height: 80vh;
+    width: 20vw;
+    border-radius: 1em;
+    background-color: rgb(1, 66, 106);
+}
+
+.dash-right-section {
+    border-radius: 1.4em 0.5em 0.5em 1.4em;
+    height: 79.5vh;
+    width: 80vw;
+    font-size: 2.5vw;
+    font-weight: 600;
+    border: rgba(252, 252, 252, 0.591) solid;
+    /* background-image removed */
+    background-position: 50% 25%;
+    background-size: 90%;
+    background-repeat: no-repeat;
+    background-color: rgba(0,0,0,0.2);
+}
+
+
+.Other-Weather-Section {
+    height: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.Pressure, .Visibility, .Gust {
+    color: #fff;
+    font-size: 1.2vw;
+    background-color: orange;
+    margin-top: 0.5em;
+    padding: 0.5em 1em;
+    width: 80%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.Pressure:hover, .Visibility:hover, .Gust:hover {
+    transform: scale(1.05);
+}
+
+.unit {
+    background-color: rgb(218, 42, 42);
+    color: white;
+    padding: 0.5em;
+    margin-right: 5%;
+    margin-left: 2%;
+    width: 20%;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.unit:hover {
+    border: 4px solid white;
+}
+
+.Time-Section {
+    height: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.Time {
+    color: white;
+    font-size: 1.8vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: Time-blink 1s linear infinite;
+}
+
+.Temperature {
+    color: #fff;
+    font-size: 1.8vw;
+    background-color: rgba(250, 209, 5, 0.806);
+    margin-top: 25%;
+    width: 50%;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5em 0.1em;
+    font-weight: bold;
+    cursor: pointer;
+    flex-direction: row;
+    display: flex;
+}
+
+.Temperature:hover {
+    transform: scale(1.1);
+    border: 2px solid white;
+}
+
+.feels-like {
+    margin-top: 2%;
+    color: white;
+    font-size: 0.9vw;
+}
+
+.Location {
+    color: white;
+    font-size: 1vw;
+    margin-top: 5%;
+}
+
+.Latitude, .Longitude {
+    color: white;
+    font-size: 1.1vw;
+}
+
+@keyframes Time-blink {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.dash-right-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.daily-right-top-section {
+    margin-top: 2%;
+    height: 80vh;
+    width: 100vh;
+    display: flex;
+    align-self: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.VisibNuvIndex-name {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-size: 1.5vw;
+    color: white;
+    gap: 60%;
+    margin-top: 2%;
+}
+
+.Cloud, .UV {
+    width: 20vw;
+    padding: 1%;
+}
+
+.UserDetails {
+    height: 15h;
+    width: 100%;
+    font-size: 0.35em;
+    color: orange;
+    text-align: right;
+    margin-bottom: 1%;
+}
+
+.Wind {
+    font-size: 2vw;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    height: 8vh;
+    width: 30vw;
+    cursor: pointer;
+    background-color: rgba(0,255,242,0.338);
+    display: flex;
+    border: solid white 0.15em;
+    box-shadow: 2px 2px 12px white;
+    border-radius: 1em;
+}
+
+.Wind:hover {
+    transform: scale(1.05);
+    background-color: rgba(203, 144, 18, 0.402);
+}
+
+.dash-right-bottom-section {
+    display: flex;
+    height: 500%;
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 1em;
+}
+
+.WindGraph {
+    margin-bottom: 10%;
+    width: 15em;
+    height: 10em;
+    font-size: 90%;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+}
+
+.chart-label-small {
+    font-size: 1.5vw;
+    border: 0 solid white;
+}
+
+.chart-label-small:hover {
+    transform: scale(1.01);
+}
+
+.thermom-section-left {
+    margin-bottom: 5%;
+    margin-left: 10%;
+    height: 70%;
+    width: 1vw;
+    border: solid white 0.1em;
+    border-radius: 1em;
+    display: flex;
+    align-items: flex-end;
+}
+
+.thermom-section-right {
+    margin-bottom: 5%;
+    height: 70%;
+    width: 1vw;
+    border: solid white 0.1em;
+    border-radius: 1em;
+    display: flex;
+    align-items: flex-end;
+}
+
+.thermom {
+    background-color: white;
+    width: 2vw;
+}
+
+.temp-boxes:hover {
+    transform: scale(1.1);
+    border: 3px solid rgb(0,119,255);
+    cursor: pointer;
+}
